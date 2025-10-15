@@ -1,0 +1,34 @@
+﻿@model List<ShapeDetector.Models.Shape>
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Detected Shapes";
+    var originalImage = ViewBag.ImagePath;
+    var detectedImage = ViewBag.DetectedImagePath;
+}
+
+<div style="display:flex; justify-content:center; gap:20px;">
+    <div>
+        <h4>Original</h4>
+        <canvas id="originalCanvas" width="800" height="600" style="border:1px solid black;"></canvas>
+    </div>
+    <div>
+        <h4>Editor (Shape Outlines)</h4>
+        <canvas id="editorCanvas" width="800" height="600" style="border:1px solid black;"></canvas>
+       
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+
+    <!-- Inject shape and image data -->
+    <script>
+        window.detectedShapes = @Html.Raw(JsonSerializer.Serialize(Model));
+        window.originalImagePath = "@originalImage";
+        window.detectedImagePath = "@detectedImage";
+    </script>
+
+    <!-- Load your main canvas logic -->
+    <script src="~/js/canvas.js"></script>
+}

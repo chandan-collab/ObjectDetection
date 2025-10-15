@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Upload Image";
+}
+
+<h2>Upload Floor Plan Image</h2>
+
+<form asp-controller="Shape" asp-action="UploadImage" method="post" enctype="multipart/form-data" class="mt-4" style="max-width: 500px;">
+    <div class="form-group mb-3">
+        <label for="image">Select an image (JPG/PNG):</label>
+        <input type="file" id="image" name="image" class="form-control" accept="image/*" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>
